@@ -1,7 +1,9 @@
 import cv2 as cv
 cap=cv.VideoCapture(0)
 while True:
-    success,frame=cap.read()
+    success, frame = cap.read()
+    if not success:
+        break
     width=int(cap.get(3))
     height=int(cap.get(4))
     img=cv.line(frame,(0,0),(width,height),(0,0,255),10)

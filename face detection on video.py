@@ -2,7 +2,9 @@ import cv2 as cv
 face_cascade=cv.CascadeClassifier('face detection.xml')
 cap=cv.VideoCapture(0)
 while cap.isOpened():
-    _,img=cap.read()
+    success, img = cap.read()
+    if not success:
+        break
     gray=cv.cvtColor(img,cv.COLOR_BGR2GRAY)
     face=face_cascade.detectMultiScale(gray,1.1,4)
     for (x,y,w,h) in face:

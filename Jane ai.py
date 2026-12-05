@@ -46,8 +46,9 @@ def sendEmail(to, content):
         server = smtplib.SMTP('smtp.gmail.com', 587)
         server.ehlo()
         server.starttls()
-        server.login('youremail@gmail.com', 'your-password')  # Use environment variables or a config file for these
-        server.sendmail('youremail@gmail.com', to, content)
+        username = os.environ["SMTP_USERNAME"]
+        server.login(username, os.environ["SMTP_PASSWORD"])
+        server.sendmail(username, to, content)
         server.close()
         speak("Email has been sent!")
     except Exception as e:
@@ -80,7 +81,7 @@ if __name__ == "__main__":
             webbrowser.open("gardencityuniversity.com")
 
         elif 'play music' in query:
-            music_dir = 'C:\\Users\\RUPITH KUMAR.N\\Music'
+            music_dir = os.path.expanduser("~/Music")
             songs = os.listdir(music_dir)
             print(songs)
             if songs:
@@ -93,7 +94,7 @@ if __name__ == "__main__":
             speak(f"Sir, the time is {strTime}")
 
         elif 'open code' in query:
-            codePath = "C:\\Users\\RUPITH KUMAR.N\\Desktop"
+            codePath = os.path.expanduser("~/Desktop")
             os.startfile(codePath)
 
         elif 'email to my friend' in query:

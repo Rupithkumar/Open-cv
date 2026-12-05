@@ -11,7 +11,9 @@ cv.createTrackbar("UH","tracking",255,255,color)
 cv.createTrackbar("US","tracking",255,255,color)
 cv.createTrackbar("UV","tracking",255,255,color)
 while True:
-    _,frame=cap.read()
+    success, frame = cap.read()
+    if not success:
+        break
     hsv=cv.cvtColor(frame,cv.COLOR_RGB2HSV)
     l_h=cv.getTrackbarPos("LH","tracking")
     l_s=cv.getTrackbarPos("LS","tracking")

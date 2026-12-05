@@ -13,9 +13,8 @@ def draw_lines(img, lines):
     img = np.copy(img)
     line_image = np.zeros((img.shape[0], img.shape[1], 3), dtype=np.uint8)
     if lines is not None:
-        for line in lines:
-            for x1, y1, x2, y2 in line:
-                cv.line(line_image, (x1, y1), (x2, y2), (0, 255, 0), 2)
+        for x1, y1, x2, y2 in lines.reshape(-1, 4):
+            cv.line(line_image, (x1, y1), (x2, y2), (0, 255, 0), 2)
     img = cv.addWeighted(img, 0.8, line_image, 1, 0.0)
     return img
 img = cv.imread("road1.jpeg")

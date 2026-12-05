@@ -3,7 +3,7 @@ import cv2 as cv
 cap = cv.VideoCapture(0)
 success, frame1 = cap.read()
 success, frame2 = cap.read()
-while True:
+while frame1 is not None and frame2 is not None:
     diff = cv.absdiff(frame1, frame2)
     gray = cv.cvtColor(diff, cv.COLOR_BGR2GRAY)
     blur = cv.GaussianBlur(gray, (5, 5), 0)

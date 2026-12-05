@@ -1,4 +1,18 @@
-import json
-import requests
+"""Print the bundled employee records as a table."""
+
+import argparse
+from pathlib import Path
+
+import pandas as pd
 from tabulate import tabulate
-response=requests.get("https://www.google.com/search?q=json&rlz=1C1CHBD_enIN1035IN1035&oq=json&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiPAjIGCAIQRRg80gEIMjQ5OWowajeoAgCwAgA&sourceid=chrome&ie=UTF-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path, nargs="?", default=Path(__file__).with_name("data.json"))
+    args = parser.parse_args()
+    print(tabulate(pd.read_json(args.file), headers="keys", showindex=False, tablefmt="grid"))
+
+
+if __name__ == "__main__":
+    main()
